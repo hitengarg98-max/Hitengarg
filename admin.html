@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NOVEX | Admin Portal</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600;700&family=Bebas+Neue&display=swap"
+    rel="stylesheet">
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0
+    }
+
+    :root {
+      --black: #0a0a0a;
+      --white: #fafaf8;
+      --cream: #f5f0e8;
+      --accent: #c8a96e;
+      --accent2: #e8c98e;
+      --gray-light: #e8e5e0;
+      --gray-mid: #b0a99e;
+      --gray-dark: #4a4540;
+      --red: #c0392b;
+      --green: #27ae60;
+    }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background: var(--white);
+      color: var(--black);
+      overflow-x: hidden
+    }
+
+    /* ── HEADER ── */
+    header {
+      background: var(--black);
+      color: var(--white);
+      padding: 0 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 80px;
+    }
+
+    .logo {
+      font-family: 'Bebas Neue', cursive;
+      font-size: 34px;
+      letter-spacing: 5px;
+      color: var(--white);
+      text-decoration: none
+    }
+
+    .admin-badge {
+      font-size: 11px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 700
+    }
+
+    /* ── DASHBOARD ── */
+    .dashboard {
+      padding: 60px;
+      max-width: 1400px;
+      margin: 0 auto
+    }
+
+    .page-header {
+      margin-bottom: 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end
+    }
+
+    .page-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 48px;
+      font-weight: 400;
+      margin-bottom: 8px
+    }
+
+    .page-sub {
+      font-size: 12px;
+      color: var(--gray-mid);
+      letter-spacing: 1px;
+      text-transform: uppercase
+    }
+
+    .refresh-btn {
+      background: var(--white);
+      color: var(--black);
+      border: 1.5px solid var(--gray-light);
+      padding: 12px 24px;
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      font-weight: 700;
+      font-family: 'Montserrat', sans-serif;
+      cursor: pointer;
+      transition: all .3s;
+    }
+
+    .refresh-btn:hover {
+      border-color: var(--black)
+    }
+
+    /* ── TABLE ── */
+    .table-wrap {
+      background: var(--white);
+      border: 1px solid var(--gray-light);
+      border-radius: 4px;
+      overflow: hidden;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, .04)
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left
+    }
+
+    th {
+      background: var(--cream);
+      padding: 18px 24px;
+      font-size: 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--gray-dark);
+      font-weight: 700;
+      border-bottom: 1px solid var(--gray-light)
+    }
+
+    td {
+      padding: 18px 24px;
+      border-bottom: 1px solid var(--gray-light);
+      font-size: 13px;
+      vertical-align: middle
+    }
+
+    tr:last-child td {
+      border-bottom: none
+    }
+
+    tr:hover td {
+      background: #fdfcfb
+    }
+
+    .order-id {
+      font-family: 'Bebas Neue', cursive;
+      font-size: 20px;
+      letter-spacing: 3px;
+      color: var(--black)
+    }
+
+    .customer-name {
+      font-weight: 600;
+      margin-bottom: 4px
+    }
+
+    .customer-email {
+      font-size: 11px;
+      color: var(--gray-mid)
+    }
+
+    .order-total {
+      font-weight: 700;
+      font-size: 14px
+    }
+
+    .status-badge {
+      padding: 6px 14px;
+      border-radius: 40px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      display: inline-block
+    }
+
+    .status-confirmed {
+      background: #e8f5e9;
+      color: #2e7d32
+    }
+
+    .status-shipped {
+      background: #e3f2fd;
+      color: #1565c0
+    }
+
+    .status-delivered {
+      background: #f3e5f5;
+      color: #6a1b9a
+    }
+
+    .status-cancelled {
+      background: #ffebee;
+      color: #c62828
+    }
+
+    .view-btn {
+      background: var(--black);
+      color: var(--white);
+      border: none;
+      padding: 10px 20px;
+      font-size: 10px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      font-weight: 700;
+      font-family: 'Montserrat', sans-serif;
+      cursor: pointer;
+      transition: background .3s;
+      border-radius: 2px;
+    }
+
+    .view-btn:hover {
+      background: var(--accent)
+    }
+
+    .delete-btn {
+      background: var(--white);
+      color: var(--red);
+      border: 1px solid var(--red);
+      padding: 10px 20px;
+      font-size: 10px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      font-weight: 700;
+      font-family: 'Montserrat', sans-serif;
+      cursor: pointer;
+      transition: all .3s;
+      border-radius: 2px;
+    }
+
+    .delete-btn:hover {
+      background: var(--red);
+      color: var(--white);
+    }
+
+    /* ── MODAL ── */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, .8);
+      z-index: 5000;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      backdrop-filter: blur(8px)
+    }
+
+    .modal-overlay.active {
+      display: flex
+    }
+
+    .modal {
+      background: var(--white);
+      width: 100%;
+      max-width: 860px;
+      max-height: 90vh;
+      overflow-y: auto;
+      border-radius: 4px;
+      padding: 48px;
+      position: relative
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 32px;
+      right: 32px;
+      background: none;
+      border: none;
+      font-size: 24px;
+      cursor: pointer;
+      color: var(--black);
+      transition: transform .2s
+    }
+
+    .modal-close:hover {
+      transform: rotate(90deg)
+    }
+
+    .modal-header {
+      margin-bottom: 32px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--gray-light)
+    }
+
+    .modal-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 42px;
+      margin-bottom: 8px
+    }
+
+    .details-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      margin-bottom: 40px
+    }
+
+    .detail-section h4 {
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 16px
+    }
+
+    .detail-row {
+      display: flex;
+      margin-bottom: 12px;
+      font-size: 13px
+    }
+
+    .detail-label {
+      width: 120px;
+      color: var(--gray-mid);
+      font-size: 12px;
+      font-weight: 600
+    }
+
+    .detail-value {
+      flex: 1;
+      font-weight: 500
+    }
+
+    .items-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 32px
+    }
+
+    .items-table th {
+      background: var(--black);
+      color: var(--white);
+      padding: 12px 16px;
+      font-size: 10px
+    }
+
+    .items-table td {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--gray-light);
+      font-size: 13px
+    }
+
+    .status-control {
+      background: var(--cream);
+      padding: 24px;
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between
+    }
+
+    .status-control select {
+      padding: 12px 16px;
+      border: 1.5px solid var(--gray-light);
+      outline: none;
+      font-size: 13px;
+      font-family: 'Montserrat', sans-serif;
+      background: var(--white);
+      color: var(--black);
+      width: 200px;
+    }
+
+    .update-btn {
+      background: var(--black);
+      color: var(--white);
+      border: none;
+      padding: 12px 24px;
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      font-weight: 700;
+      font-family: 'Montserrat', sans-serif;
+      cursor: pointer;
+      transition: background .3s;
+    }
+
+    .update-btn:hover {
+      background: var(--accent)
+    }
+
+    /* ── TOAST ── */
+    .toast {
+      position: fixed;
+      bottom: 34px;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: var(--black);
+      color: var(--white);
+      padding: 14px 32px;
+      font-size: 12px;
+      letter-spacing: 1px;
+      border-radius: 40px;
+      z-index: 9999;
+      transition: transform .4s cubic-bezier(.77, 0, .18, 1);
+      white-space: nowrap;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, .28);
+      border: 1px solid rgba(200, 169, 110, .3);
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0)
+    }
+
+    /* ── LOADING ── */
+    .loader {
+      text-align: center;
+      padding: 100px;
+      color: var(--gray-mid);
+      font-size: 14px;
+      letter-spacing: 2px;
+      text-transform: uppercase
+    }
+
+    /* ── LOGIN OVERLAY ── */
+    .login-overlay {
+      position: fixed;
+      inset: 0;
+      background: var(--white);
+      z-index: 10000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+    }
+
+    .login-box {
+      background: var(--white);
+      width: 100%;
+      max-width: 440px;
+      padding: 48px;
+      border: 1px solid var(--gray-light);
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.08);
+      border-radius: 4px;
+    }
+
+    .login-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 36px;
+      margin-bottom: 8px;
+      text-align: center;
+    }
+
+    .login-sub {
+      font-size: 12px;
+      color: var(--gray-mid);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      text-align: center;
+      margin-bottom: 32px;
+    }
+
+    .login-input {
+      width: 100%;
+      padding: 14px 16px;
+      border: 1.5px solid var(--gray-light);
+      outline: none;
+      font-size: 13px;
+      font-family: 'Montserrat', sans-serif;
+      margin-bottom: 20px;
+      transition: border-color 0.2s;
+    }
+
+    .login-input:focus {
+      border-color: var(--accent);
+    }
+
+    .login-btn {
+      width: 100%;
+      background: var(--black);
+      color: var(--white);
+      border: none;
+      padding: 16px;
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      font-weight: 700;
+      font-family: 'Montserrat', sans-serif;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .login-btn:hover {
+      background: var(--accent);
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- LOGIN OVERLAY -->
+  <div class="login-overlay" id="loginOverlay">
+    <div class="logo" style="color:var(--black);margin-bottom:40px;font-size:48px">NOVEX</div>
+    <div class="login-box">
+      <div class="login-title">Admin Access</div>
+      <div class="login-sub">Please log in to continue</div>
+      <div id="loginError"
+        style="color:var(--red);font-size:12px;text-align:center;margin-bottom:16px;display:none;font-weight:600"></div>
+      <input type="text" class="login-input" id="adminUser" placeholder="Username"
+        oninput="document.getElementById('loginError').style.display='none'">
+      <input type="password" class="login-input" id="adminPass" placeholder="Password"
+        oninput="document.getElementById('loginError').style.display='none'">
+      <button class="login-btn" onclick="adminLogin()">Log In →</button>
+    </div>
+  </div>
+
+  <header>
+    <a href="novex_v3 (1).html" class="logo">NOVEX</a>
+    <div style="display:flex;align-items:center;gap:24px">
+      <div class="admin-badge">Admin Portal</div>
+      <button onclick="adminLogout()"
+        style="background:none;border:1px solid rgba(255,255,255,0.3);color:var(--white);padding:8px 16px;font-size:10px;letter-spacing:1px;text-transform:uppercase;cursor:pointer;border-radius:2px;transition:all 0.2s">Logout</button>
+    </div>
+  </header>
+
+  <div class="dashboard">
+    <div class="page-header">
+      <div>
+        <h1 class="page-title">Orders Dashboard</h1>
+        <div class="page-sub">Manage and track customer orders</div>
+      </div>
+      <button class="refresh-btn" onclick="fetchOrders()">🔄 Refresh</button>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Order ID</th>
+            <th>Date</th>
+            <th>Customer</th>
+            <th>Total</th>
+            <th>Status</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="ordersTableBody">
+          <tr>
+            <td colspan="6">
+              <div class="loader">Loading orders...</div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ORDER DETAILS MODAL -->
+  <div class="modal-overlay" id="orderModal" onclick="if(event.target===this)closeModal()">
+    <div class="modal">
+      <button class="modal-close" onclick="closeModal()">✕</button>
+      <div class="modal-header">
+        <h2 class="modal-title" id="mOrderId">NVX-XXXXXX</h2>
+        <div style="font-size:12px;color:var(--gray-mid);letter-spacing:1px" id="mDate">Placed on: --</div>
+      </div>
+
+      <div class="details-grid">
+        <div class="detail-section">
+          <h4>Customer Info</h4>
+          <div class="detail-row">
+            <div class="detail-label">Name</div>
+            <div class="detail-value" id="mName">--</div>
+          </div>
+          <div class="detail-row">
+            <div class="detail-label">Email</div>
+            <div class="detail-value" id="mEmail">--</div>
+          </div>
+          <div class="detail-row">
+            <div class="detail-label">Phone</div>
+            <div class="detail-value" id="mPhone">--</div>
+          </div>
+        </div>
+        <div class="detail-section">
+          <h4>Shipping Address</h4>
+          <div class="detail-row">
+            <div class="detail-label">Address</div>
+            <div class="detail-value" id="mAddress">--</div>
+          </div>
+          <div class="detail-row">
+            <div class="detail-label">City</div>
+            <div class="detail-value" id="mCity">--</div>
+          </div>
+          <div class="detail-row">
+            <div class="detail-label">State & Pin</div>
+            <div class="detail-value" id="mStatePin">--</div>
+          </div>
+        </div>
+      </div>
+
+      <h4 style="font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--accent);margin-bottom:16px">
+        Order Items</h4>
+      <table class="items-table">
+        <thead>
+          <tr>
+            <th>Item</th>
+            <th>Category</th>
+            <th>Size</th>
+            <th>Price</th>
+            <th>Qty</th>
+            <th style="text-align:right">Total</th>
+          </tr>
+        </thead>
+        <tbody id="mItemsBody">
+        </tbody>
+      </table>
+
+      <div style="display:flex;justify-content:flex-end;margin-bottom:32px;font-size:14px;gap:40px">
+        <div style="text-align:right">
+          <div style="margin-bottom:8px;color:var(--gray-mid)">Subtotal: <span style="color:var(--black)"
+              id="mSubtotal">--</span></div>
+          <div style="margin-bottom:8px;color:var(--gray-mid)" id="mDiscountRow">Discount: <span
+              style="color:var(--green)" id="mDiscount">--</span></div>
+          <div style="margin-bottom:8px;color:var(--gray-mid)">Shipping: <span style="color:var(--black)"
+              id="mShipping">--</span></div>
+          <div
+            style="font-size:18px;font-weight:700;margin-top:12px;padding-top:12px;border-top:1px solid var(--gray-light)">
+            Total: <span id="mTotal">--</span></div>
+        </div>
+      </div>
+
+      <div class="status-control">
+        <div>
+          <div style="font-size:10px;letter-spacing:2px;text-transform:uppercase;font-weight:700;margin-bottom:6px">
+            Update Status</div>
+          <select id="mStatusSelect">
+            <option value="Confirmed">Confirmed</option>
+            <option value="Shipped">Shipped</option>
+            <option value="Delivered">Delivered</option>
+            <option value="Cancelled">Cancelled</option>
+          </select>
+        </div>
+        <button class="update-btn" onclick="updateOrderStatus()">Save Changes</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const SUPABASE_URL = 'https://issbmyslynjsxvjcyaqs.supabase.co';
+    const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imlzc2JteXNseW5qc3h2amN5YXFzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzcwMDExNzgsImV4cCI6MjA5MjU3NzE3OH0.C-Hqt_AYFyzrqNPs__-x0Y5Jia9kZZXAobHQNUU8HRQ';
+
+    let allOrders = [];
+    let currentOrder = null;
+    let toastTimer;
+
+    // Init Authentication
+    if (sessionStorage.getItem('admin_logged_in') === 'true') {
+      document.getElementById('loginOverlay').style.display = 'none';
+      fetchOrders();
+    }
+
+    function adminLogin() {
+      const user = document.getElementById('adminUser').value.trim();
+      const pass = document.getElementById('adminPass').value.trim();
+      const err = document.getElementById('loginError');
+
+      if (!user || !pass) {
+        err.textContent = 'Please enter both username and password';
+        err.style.display = 'block';
+        return;
+      }
+
+      if (user !== 'hitengarg') {
+        err.textContent = 'Invalid username';
+        err.style.display = 'block';
+        return;
+      }
+
+      if (pass !== 'hiten1234') {
+        err.textContent = 'Password is invalid';
+        err.style.display = 'block';
+        return;
+      }
+
+      sessionStorage.setItem('admin_logged_in', 'true');
+      document.getElementById('loginOverlay').style.display = 'none';
+      fetchOrders();
+      showToast('✓ Welcome, Admin!');
+    }
+
+    function adminLogout() {
+      sessionStorage.removeItem('admin_logged_in');
+      document.getElementById('loginOverlay').style.display = 'flex';
+      document.getElementById('adminUser').value = '';
+      document.getElementById('adminPass').value = '';
+      showToast('Signed out successfully');
+    }
+
+    async function fetchOrders() {
+      const tbody = document.getElementById('ordersTableBody');
+      tbody.innerHTML = '<tr><td colspan="6"><div class="loader">Loading orders...</div></td></tr>';
+
+      try {
+        const res = await fetch(SUPABASE_URL + '/rest/v1/orders?select=*,order_items(*)&order=placed_at.desc', {
+          headers: { 'apikey': SUPABASE_KEY, 'Authorization': 'Bearer ' + SUPABASE_KEY }
+        });
+
+        if (!res.ok) throw new Error('Failed to fetch');
+        allOrders = await res.json();
+        renderOrders();
+      } catch (err) {
+        console.error(err);
+        tbody.innerHTML = '<tr><td colspan="6"><div class="loader" style="color:var(--red)">⚠ Error loading orders</div></td></tr>';
+      }
+    }
+
+    function renderOrders() {
+      const tbody = document.getElementById('ordersTableBody');
+      if (!allOrders.length) {
+        tbody.innerHTML = '<tr><td colspan="6"><div class="loader">No orders found.</div></td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = allOrders.map((o, idx) => {
+        const date = new Date(o.placed_at).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+        const statusClass = 'status-' + (o.status || 'confirmed').toLowerCase();
+
+        return `
+      <tr>
+        <td><div class="order-id">${o.order_number}</div></td>
+        <td><div style="font-size:12px;color:var(--gray-mid)">${date}</div></td>
+        <td>
+          <div class="customer-name">${o.customer_name}</div>
+          <div class="customer-email">${o.email}</div>
+        </td>
+        <td><div class="order-total">₹${(o.total || 0).toLocaleString()}</div></td>
+        <td><span class="status-badge ${statusClass}">${o.status}</span></td>
+        <td>
+          <div style="display:flex;gap:8px">
+            <button class="view-btn" onclick="openModal(${idx})">View</button>
+            <button class="delete-btn" onclick="deleteOrder(${idx})">Delete</button>
+          </div>
+        </td>
+      </tr>
+    `;
+      }).join('');
+    }
+
+    function openModal(idx) {
+      const o = allOrders[idx];
+      currentOrder = o;
+
+      document.getElementById('mOrderId').textContent = o.order_number;
+      document.getElementById('mDate').textContent = 'Placed on: ' + new Date(o.placed_at).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+
+      document.getElementById('mName').textContent = o.customer_name;
+      document.getElementById('mEmail').textContent = o.email;
+      document.getElementById('mPhone').textContent = o.phone;
+
+      document.getElementById('mAddress').textContent = o.address;
+      document.getElementById('mCity').textContent = o.city;
+      document.getElementById('mStatePin').textContent = `${o.state} - ${o.pincode}`;
+
+      document.getElementById('mSubtotal').textContent = '₹' + (o.subtotal || 0).toLocaleString();
+      if (o.discount > 0) {
+        document.getElementById('mDiscountRow').style.display = 'block';
+        document.getElementById('mDiscount').textContent = '−₹' + o.discount.toLocaleString();
+      } else {
+        document.getElementById('mDiscountRow').style.display = 'none';
+      }
+      document.getElementById('mShipping').textContent = o.shipping === 0 ? 'FREE' : '₹' + o.shipping;
+      document.getElementById('mTotal').textContent = '₹' + (o.total || 0).toLocaleString();
+
+      document.getElementById('mStatusSelect').value = o.status;
+
+      // Render Items
+      const itemsBody = document.getElementById('mItemsBody');
+      if (o.order_items && o.order_items.length > 0) {
+        itemsBody.innerHTML = o.order_items.map(item => `
+      <tr>
+        <td style="font-weight:600">${item.product_name}</td>
+        <td style="color:var(--gray-mid)">${item.category}</td>
+        <td>${item.size}</td>
+        <td>₹${(item.price || 0).toLocaleString()}</td>
+        <td>${item.quantity}</td>
+        <td style="text-align:right;font-weight:600">₹${(item.item_total || 0).toLocaleString()}</td>
+      </tr>
+    `).join('');
+      } else {
+        itemsBody.innerHTML = '<tr><td colspan="6" style="text-align:center;color:var(--gray-mid)">No item details available.</td></tr>';
+      }
+
+      document.getElementById('orderModal').classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+      document.getElementById('orderModal').classList.remove('active');
+      document.body.style.overflow = '';
+    }
+
+    async function updateOrderStatus() {
+      if (!currentOrder) return;
+      const newStatus = document.getElementById('mStatusSelect').value;
+      const btn = document.querySelector('.update-btn');
+      const ogText = btn.textContent;
+
+      btn.textContent = 'Updating...';
+      btn.disabled = true;
+
+      try {
+        const res = await fetch(SUPABASE_URL + '/rest/v1/orders?id=eq.' + currentOrder.id, {
+          method: 'PATCH',
+          headers: {
+            'Content-Type': 'application/json',
+            'apikey': SUPABASE_KEY,
+            'Authorization': 'Bearer ' + SUPABASE_KEY,
+            'Prefer': 'return=representation'
+          },
+          body: JSON.stringify({ status: newStatus })
+        });
+
+        if (!res.ok) throw new Error('Failed to update');
+
+        showToast('✓ Status updated successfully!');
+        // Update local data
+        currentOrder.status = newStatus;
+        renderOrders();
+        setTimeout(closeModal, 600);
+      } catch (err) {
+        console.error(err);
+        showToast('⚠ Error updating status');
+      } finally {
+        btn.textContent = ogText;
+        btn.disabled = false;
+      }
+    }
+
+    async function deleteOrder(idx) {
+      const o = allOrders[idx];
+      if (!confirm(`Are you sure you want to delete order ${o.order_number}?`)) {
+        return;
+      }
+
+      try {
+        // Delete associated order items first to avoid foreign key constraints
+        await fetch(SUPABASE_URL + '/rest/v1/order_items?order_id=eq.' + o.id, {
+          method: 'DELETE',
+          headers: {
+            'apikey': SUPABASE_KEY,
+            'Authorization': 'Bearer ' + SUPABASE_KEY
+          }
+        });
+
+        const res = await fetch(SUPABASE_URL + '/rest/v1/orders?id=eq.' + o.id, {
+          method: 'DELETE',
+          headers: {
+            'apikey': SUPABASE_KEY,
+            'Authorization': 'Bearer ' + SUPABASE_KEY
+          }
+        });
+
+        if (!res.ok) throw new Error('Failed to delete order');
+
+        showToast('✓ Order deleted successfully!');
+        fetchOrders();
+      } catch (err) {
+        console.error(err);
+        showToast('⚠ Error deleting order');
+      }
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.remove('show'), 3000);
+    }
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') closeModal();
+    });
+  </script>
+</body>
+
+</html>
